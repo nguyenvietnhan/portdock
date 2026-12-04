@@ -1,123 +1,73 @@
 <div align="center">
-  <img src="src-tauri/icons/128x128@2x.png" alt="PortDock Logo" width="96" height="96" />
+  <img src="src-tauri/icons/128x128@2x.png" alt="PortDock Logo" width="88" height="88" />
   <h1>PortDock</h1>
-  <p><strong>Fast, lightweight Windows localhost &amp; dev server manager built with Tauri v2 and Rust.</strong></p>
-  <p>Inspect active TCP listeners in real time, launch and monitor local web servers with one click, stream live console logs, and switch seamlessly between <strong>English</strong> and <strong>Vietnamese</strong>.</p>
+  <p>
+    <strong>Ultra-fast Windows localhost &amp; dev server manager built with Tauri v2 and Rust</strong><br />
+    Windows 10 · Windows 11 · English &amp; Tiếng Việt
+  </p>
+  <p>
+    <code>Tauri v2 + Rust</code> · <code>Native Win32 APIs</code> · <code>Zero Telemetry</code> · <code>Light &amp; Dark Mode</code>
+  </p>
 </div>
 
 ---
 
+Built with Rust, Tauri v2, direct `windows-sys` Win32 bindings, and zero-bundler vanilla ES modules — designed for instant local TCP port inspection, conflict-aware dev server launches, real-time console log tailing, and clean process-tree shutdown without telemetry or external CLI polling.
+
 ## Features
 
-- **Real-Time Port Radar**
-  - Uses native Win32 IP Helper & process APIs (`windows-sys`) with zero external CLI subprocess polling (`netstat` / `powershell` not required).
-  - Resolves process name, executable path, full command line, working directory, parent spawner chain (e.g., VS Code, Cursor, Windows Terminal, Node, Docker), memory footprint, and LAN exposure (`0.0.0.0`, `::`, non-loopback).
-  - Separates **Dev Servers** from system/background ports, highlights LAN-exposed sockets, safely stops entire Win32 process trees (while protecting core Windows processes and PortDock itself), and saves discovered listeners directly into your project list.
-
-- **Saved Projects & Workspace Scanner**
-  - Configure projects with working directory, startup command, optional expected port, framework/stack tag, custom `KEY=VALUE` environment variable overrides, notes, auto-open browser toggle, and pinning.
-  - Pre-start **port conflict detection** alerts you if a target port is already occupied and lets you **Kill & Start** or **Force Start**.
-  - **Bulk Workspace Scanner** inspects folders up to 2 levels deep for Node.js, Python, Rust, Go, and PHP projects to import multiple servers at once.
-
+- **Real-Time Native Port Radar**
+  - **Direct Win32 TCP & Process Inspection**: Queries live IPv4 and IPv6 listeners via Win32 IP Helper APIs and inspects process metadata (`cwd`, `cmdline`, executable path, memory) without spawning `netstat` or `powershell`.
+  - **Spawner Attribution & LAN Exposure Alerts**: Traces parent process chains to identify launchers (VS Code, Cursor, Windsurf, Antigravity, Windows Terminal, Docker, Node, etc.), flags orphan listeners, and highlights sockets bound to LAN (`0.0.0.0`, `::`, or non-loopback).
+  - **Safe Process-Tree Termination**: Separates **Dev Servers** from system/background ports, terminates entire Win32 process trees cleanly, and shields core Windows processes and PortDock itself from accidental termination.
+- **Saved Projects & Bulk Workspace Scanner**
+  - **One-Click Launch & Conflict Guard**: Configure projects with working directory, startup command, expected port, framework tag, notes, auto-open browser toggle, and pinning. Detects occupied ports before launch with **Kill & Start** / **Force Start** conflict resolution.
+  - **Auto-Discovery Workspace Scanner**: Scans folders up to 2 levels deep for Node.js, Python, Rust, Go, and PHP projects to import multiple servers at once.
+  - **Per-Project Environment Overrides**: Injects custom `KEY=VALUE` variables (with `#` comments, `export ` prefix, quoted Windows paths, and `NO_COLOR` respect) while masking values everywhere in logs and row inspectors.
 - **Docked Console Log Drawer**
-  - Streams live `stdout` and `stderr` per managed server inside a resizable multi-tab console drawer.
-  - Supports text search filtering, **Errors only** (`stderr`) filtering, log copy/clear, smart tail scroll-lock, and automatic crash notifications.
+  - **Multi-Tab Streaming**: Tails live `stdout` and `stderr` with ANSI SGR colors, error-only filtering, text search, clickable localhost URLs, copy/clear controls, and smart tail scroll-lock.
+  - **Crash Awareness**: Automatically surfaces non-zero exit alerts and reveals the log drawer when a managed server stops unexpectedly.
+- **Native Windows Desktop & Bilingual Experience**
+  - **System Tray Quick Actions**: Launch pinned servers, open active localhost URLs, or stop running servers directly from the tray menu, with configurable **Minimize to Tray** vs. **Stop All & Quit** close behavior and **Launch at Windows startup**.
+  - **Adaptive Fluent UI**: Syncs with Windows Light/Dark themes and DWM accent colors with accessible contrast, and switches live between **English** and **Tiếng Việt** across both the UI and System Tray.
+- **100% Local Configuration & Atomic Persistence**: Stores projects and settings locally (`%AppData%\com.portdock.app\config.json`) using copy-on-write atomic saves with automatic backup recovery on malformed config files.
 
-- **Native Windows Desktop UX & Bilingual Support**
-  - Fluent-inspired desktop UI syncing with Windows Light / Dark mode and DWM accent colors.
-  - **System Tray integration**: open PortDock, toggle managed projects directly from the tray menu, choose **Minimize to Tray** or **Stop All & Quit** on window close, and toggle **Launch at Windows startup**.
-  - **Bilingual (`Tiếng Việt` / `English`)**: switch UI and System Tray language live in **Settings** (`Ngôn ngữ / Language`).
+## Build Targets
 
----
-
-## Tech Stack
-
-- **Backend**: Rust, Tauri v2 (`tauri`, `tauri-plugin-single-instance`), `serde` / `serde_json`, `rfd`, `windows-sys`
-- **Frontend**: Zero-bundler vanilla HTML5, CSS3 design tokens (`src/css/`), and ES modules (`src/js/`)
-
----
-
-## Project Structure
-
-```text
-portdock/
-├── src/
-│   ├── index.html              # Application shell, views, modals, and console drawer
-│   ├── app-icon.png            # Header application icon
-│   ├── css/                    # Modular stylesheets (tokens, shell, controls, ledger, dialogs, console)
-│   └── js/
-│       ├── i18n.js             # Vietnamese & English translations + DOM/ARIA localization helpers
-│       ├── theme-init.js       # Pre-paint theme and language restoration
-│       ├── state.js            # Shared state, project/port matching, env & accent validation
-│       ├── ui.js               # Custom Fluent selects, menus, dialogs, toasts, theme/language application
-│       ├── radar.js            # Port Radar table, row inspector, overflow menu
-│       ├── projects.js         # Saved projects ledger, project modal presets, workspace scanner
-│       ├── logs.js             # Console Log drawer, multi-tab switching, filtering, virtualized streaming
-│       ├── actions.js          # Start/stop/restart, conflict resolution, kill tree, external tools
-│       ├── modals.js           # Form validation and modal event wiring
-│       ├── hotkeys.js          # Keyboard shortcuts & focus management
-│       └── main.js             # Polling loop, event listeners, initialization
-├── src-tauri/
-│   ├── Cargo.toml
-│   ├── tauri.conf.json
-│   ├── icons/                  # Windows .ico and PNG icon assets
-│   └── src/
-│       ├── lib.rs              # Tauri commands, state management, Tray menu & window lifecycle
-│       ├── config.rs           # Atomic JSON config persistence, validation & env parsing
-│       ├── job_runner.rs       # Windows Job Object process-tree runner & stdout/stderr log buffers
-│       ├── win_net.rs          # Native Win32 TCP table enumeration & LAN binding detection
-│       └── win_proc.rs         # Process tree lookup, PEB inspection, spawner & workspace scanning
-└── tests/
-    └── frontend.test.mjs       # Node built-in unit tests for frontend state & i18n parity
-```
-
----
+| Target | Output | Installer Type | Best For |
+| --- | --- | --- | --- |
+| **NSIS Setup** | `src-tauri/target/release/bundle/nsis/PortDock_0.2.2_x64-setup.exe` | Per-user NSIS `.exe` | Standard Windows desktop installation and fast in-place updates |
+| **MSI Package** | `src-tauri/target/release/bundle/msi/PortDock_0.2.2_x64_en-US.msi` | Windows Installer `.msi` | Managed Windows environments and `.msi` deployment |
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-| --- | --- |
-| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` | Switch between Radar / Projects / Settings |
-| `Ctrl+N` | Add new project |
-| `Ctrl+F` / `Ctrl+K` | Focus search or console log filter |
-| `Ctrl+R` / `F5` | Scan local ports immediately |
-| ``Ctrl+` `` | Toggle Console Log drawer |
-| `Esc` | Close active menu, modal, or Console drawer |
+| Context | Shortcut | Action |
+| --- | --- | --- |
+| App | `Ctrl+1` / `Ctrl+2` / `Ctrl+3` | Switch between Radar / Projects / Settings |
+| App | `Ctrl+N` | Add new project |
+| App | `Ctrl+R` / `F5` | Scan local ports immediately |
+| App | ``Ctrl+` `` | Toggle Console Log drawer |
+| Active View | `Ctrl+F` / `Ctrl+K` | Focus search input or console log filter |
+| Dialog / Drawer | `Esc` | Close active menu, modal, or Console Log drawer |
 
----
-
-## Getting Started (Windows)
-
-### Prerequisites
-
-- Windows 10 or Windows 11 with **Microsoft Edge WebView2 Runtime**
-- [Rust toolchain](https://rustup.rs/) (`cargo`, MSVC build tools)
-- [Tauri CLI](https://v2.tauri.app/) (`cargo install tauri-cli --version "^2"`)
-- Node.js 18+ *(optional, only needed to run `tests/frontend.test.mjs`)*
-
-### Run in Development
+## Development
 
 ```powershell
-cargo tauri dev
-```
-
-### Build Installer / Release Binary
-
-```powershell
-cargo tauri build
-```
-
-Built installers and executables will be generated under `src-tauri/target/release/bundle/`.
-
----
-
-## Running Tests
-
-```powershell
-# Rust compiler check & backend unit tests
 cargo check --manifest-path src-tauri/Cargo.toml --all-targets
 cargo test --manifest-path src-tauri/Cargo.toml
-
-# Frontend unit & localization parity tests (requires Node.js 18+)
 node --test tests/frontend.test.mjs
+npx --yes @tauri-apps/cli@2 dev     # Launch live desktop app in development
+npx --yes @tauri-apps/cli@2 build   # Build release binary + NSIS / MSI installers
 ```
+
+## Build & Install on Windows
+
+1. Ensure Windows 10/11, Microsoft Edge WebView2 Runtime, the [Rust toolchain](https://rustup.rs/), and Node.js 18+ (for `@tauri-apps/cli` and `tests/frontend.test.mjs`) are installed.
+2. Run `npx --yes @tauri-apps/cli@2 build` to compile the release executable and bundle installers under `src-tauri/target/release/bundle/`.
+3. Run `src-tauri/target/release/bundle/nsis/PortDock_0.2.2_x64-setup.exe` (or the `.msi` package) to install or upgrade PortDock.
+4. Open **Settings** inside PortDock to switch between **Tiếng Việt** and **English**, choose Light/Dark/System theme, and configure tray/startup behavior.
+
+## Notes on Protected & Elevated Processes
+
+- Core Windows processes (such as PID `0` / `4`, system services) and PortDock itself are intentionally protected from termination; attempting to start a project on a protected port opens a warning dialog where you can choose **Force Start** or assign a different port.
+- Processes started elevated as Administrator may limit standard-user command-line/working-directory inspection (`PEB` read) or termination; PortDock labels these processes clearly so non-admin workflows stay safe and predictable.
