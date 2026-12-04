@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortDock</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/ledger.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/console.css" />
+  <link rel="stylesheet" href="css/dialogs.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Compact Navigation Bar -->
+    <header class="top-nav" aria-label="Điều hướng chính" data-i18n-aria-label="nav.ariaMain">
+      <div class="top-nav-left">
+        <div class="brand-bar">
+          <span class="brand-icon-slot" aria-hidden="true">
+            <img class="brand-mark-img" src="app-icon.png" alt="" width="20" height="20" draggable="false" />
+          </span>
+          <span class="brand-title">PortDock</span>
+        </div>
+      </div>
+
+      <nav class="nav-track" aria-label="Chuyển màn hình" data-i18n-aria-label="nav.ariaTabs">
+        <button class="nav-item active" data-tab="radar" type="button" title="Radar (Ctrl+1)" data-i18n-title="nav.radarTitle" aria-label="Radar" data-i18n-aria-label="nav.radar" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav.radar">Radar</span>
+          <span class="nav-count hidden" id="nav-radar-count">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="projects" type="button" title="Dự án (Ctrl+2)" data-i18n-title="nav.projectsTitle" aria-label="Dự án" data-i18n-aria-label="nav.projects">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+              <path d="m10 11-2 2 2 2"/>
+              <path d="m14 11 2 2-2 2"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav.projects">Dự án</span>
+          <span class="nav-count hidden" id="nav-projects-count">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings" type="button" title="Cài đặt (Ctrl+3)" data-i18n-title="nav.settingsTitle" aria-label="Cài đặt" data-i18n-aria-label="nav.settings">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <span class="nav-label" data-i18n="nav.settings">Cài đặt</span>
+        </button>
+      </nav>
+
+      <div class="top-nav-right">
+        <button class="top-console-btn hidden" id="btn-top-console" type="button" title="Mở / đóng Console Log (Ctrl+`)" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <span data-i18n="nav.console">Console</span>
+          <span class="console-pill-dot" id="top-console-dot" aria-hidden="true"></span>
+          <span class="console-pill-count hidden" id="top-console-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Flat Workspace Surface -->
+    <div class="content-layer">
+      <main class="content-scroll">
+        <div class="page-container">
+          <!-- RADAR VIEW -->
+          <section class="view active" id="view-radar">
+            <header class="page-header">
+              <div class="page-title-group">
+                <h1 class="page-heading" data-i18n="radar.heading">Radar</h1>
+                <p class="page-subtitle" id="radar-summary-text" data-i18n="radar.subtitleLoading">Đang theo dõi cổng máy cục bộ</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-quiet-danger hidden" id="btn-stop-all" type="button" title="Dừng tất cả các server do PortDock đang bật" data-i18n-title="radar.stopAllTitle">
+                  <svg class="stop-glyph" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none">
+                    <rect x="5" y="5" width="14" height="14" rx="2.5"/>
+                  </svg>
+                  <span data-i18n="common.stopAll">Dừng tất cả</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-scan-now" type="button" title="Quét lại cổng (Ctrl+R)" data-i18n-title="radar.scanNowTitle">
+                  <svg class="spin-target" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                    <polyline points="21 3 21 9 15 9"/>
+                  </svg>
+                  <span data-i18n="radar.scanNow">Quét lại</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="view-toolbar">
+              <div class="tab-strip" role="tablist" aria-label="Bộ lọc cổng" data-i18n-aria-label="radar.filterAria">
+                <button class="tab-btn active" id="filter-dev" type="button" role="tab" aria-selected="true">
+                  <span data-i18n="radar.tabDev">Dev Servers</span>
+                  <span class="tab-count" id="count-dev">0</span>
+                </button>
+                <button class="tab-btn" id="filter-all" type="button" role="tab" aria-selected="false">
+                  <span data-i18n="radar.tabAll">Tất cả cổng</span>
+                  <span class="tab-count" id="count-all">0</span>
+                </button>
+              </div>
+
+              <div class="toolbar-right">
+                <div class="fluent-select fluent-select-compact" id="select-radar-sort" aria-label="Sắp xếp cổng"></div>
+                <div class="search-field">
+                  <svg class="search-glyph" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <input id="radar-search" type="text" placeholder="Tìm cổng, tên, PID..." data-i18n-placeholder="radar.searchPlaceholder" aria-label="Tìm kiếm cổng, tên tiến trình hoặc PID" data-i18n-aria-label="radar.searchAria" autocomplete="off" spellcheck="false" />
+                  <kbd class="search-kbd" id="radar-search-kbd">Ctrl F</kbd>
+                  <button class="search-clear-btn hidden" id="radar-search-clear" type="button" aria-label="Xóa tìm kiếm" data-i18n-aria-label="common.clearSearch" title="Xóa" data-i18n-title="common.clear">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger-table" id="radar-table-wrap">
+              <div class="ledger-head">
+                <span data-i18n="radar.colPort">Cổng</span>
+                <span data-i18n="radar.colProject">Dự án</span>
+                <span class="col-meta-head" data-i18n="radar.colSource">Nguồn &amp; Tài nguyên</span>
+                <span class="col-actions-head" data-i18n="radar.colActions">Thao tác</span>
+              </div>
+              <div class="ledger-body" id="radar-list"></div>
+            </div>
+
+            <div class="empty-state hidden" id="radar-empty">
+              <div class="empty-title" id="radar-empty-title" data-i18n="radar.emptyNoneTitle">Chưa phát hiện web server nào</div>
+              <div class="empty-desc" id="radar-empty-desc" data-i18n="radar.emptyNoneDesc">Khi bạn hoặc AI chạy localhost (Vite, Next.js, FastAPI, PHP...), nó sẽ tự xuất hiện tại đây.</div>
+              <div class="empty-actions">
+                <button class="btn btn-secondary" id="btn-empty-radar-action" type="button" data-i18n="radar.emptyNoneCta">Mở danh sách Dự án</button>
+                <button class="btn btn-ghost hidden" id="btn-empty-radar-secondary" type="button" data-i18n="radar.tabAll">Xem tất cả cổng</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROJECTS VIEW -->
+          <section class="view" id="view-projects">
+            <header class="page-header">
+              <div class="page-title-group">
+                <h1 class="page-heading" data-i18n="projects.heading">Dự án</h1>
+                <p class="page-subtitle" id="proj-summary-text" data-i18n="projects.subtitleInitial">0 đang chạy / 0 đã lưu</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-quiet-danger hidden" id="btn-stop-all-projects" type="button">
+                  <svg class="stop-glyph" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none">
+                    <rect x="5" y="5" width="14" height="14" rx="2.5"/>
+                  </svg>
+                  <span data-i18n="common.stopAll">Dừng tất cả</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-scan-workspace" type="button" title="Tự tìm &amp; nhập nhiều dự án trong 1 thư mục" data-i18n-title="projects.scanWorkspaceTitle">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+                    <circle cx="12" cy="13" r="2.5"/>
+                  </svg>
+                  <span data-i18n="projects.scanWorkspace">Quét thư mục</span>
+                </button>
+                <button class="btn btn-accent" id="btn-add-project" type="button" title="Thêm dự án mới (Ctrl+N)" data-i18n-title="projects.addProjectTitle">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/><path d="M12 5v14"/>
+                  </svg>
+                  <span data-i18n="projects.addProject">Thêm dự án</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="view-toolbar">
+              <div class="tab-strip" role="tablist" aria-label="Trạng thái dự án" data-i18n-aria-label="projects.filterAria">
+                <button class="tab-btn active" data-proj-filter="all" type="button" role="tab" aria-selected="true">
+                  <span data-i18n="projects.tabAll">Tất cả</span>
+                  <span class="tab-count" id="count-proj-all">0</span>
+                </button>
+                <button class="tab-btn" data-proj-filter="running" type="button" role="tab" aria-selected="false">
+                  <span data-i18n="projects.tabRunning">Đang chạy</span>
+                  <span class="tab-count" id="count-proj-running">0</span>
+                </button>
+                <button class="tab-btn" data-proj-filter="stopped" type="button" role="tab" aria-selected="false">
+                  <span data-i18n="projects.tabStopped">Đã tắt</span>
+                  <span class="tab-count" id="count-proj-stopped">0</span>
+                </button>
+              </div>
+
+              <div class="toolbar-right">
+                <div class="fluent-select fluent-select-compact" id="select-projects-sort" aria-label="Sắp xếp dự án"></div>
+                <div class="search-field">
+                  <svg class="search-glyph" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <input id="projects-search" type="text" placeholder="Tìm dự án, lệnh..." data-i18n-placeholder="projects.searchPlaceholder" aria-label="Tìm kiếm dự án hoặc lệnh" data-i18n-aria-label="projects.searchAria" autocomplete="off" spellcheck="false" />
+                  <kbd class="search-kbd" id="projects-search-kbd">Ctrl F</kbd>
+                  <button class="search-clear-btn hidden" id="projects-search-clear" type="button" aria-label="Xóa tìm kiếm" data-i18n-aria-label="common.clearSearch" title="Xóa" data-i18n-title="common.clear">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ledger-table" id="projects-table-wrap">
+              <div class="ledger-head">
+                <span data-i18n="projects.colPort">Cổng</span>
+                <span data-i18n="projects.colProject">Dự án</span>
+                <span class="col-meta-head" data-i18n="projects.colStatus">Trạng thái</span>
+                <span class="col-actions-head" data-i18n="projects.colActions">Thao tác</span>
+              </div>
+              <div class="ledger-body" id="projects-list"></div>
+            </div>
+
+            <div class="empty-state hidden" id="projects-empty">
+              <div class="empty-title" id="projects-empty-title" data-i18n="projects.emptyNoneTitle">Chưa có dự án nào được lưu</div>
+              <div class="empty-desc" id="projects-empty-desc" data-i18n="projects.emptyNoneDesc">Lưu sẵn thư mục và lệnh chạy để bật/tắt bất kỳ web nào chỉ với 1 lần bấm.</div>
+              <button class="btn btn-accent" id="btn-empty-proj-action" type="button" data-i18n="projects.emptyNoneCta">Thêm dự án đầu tiên</button>
+            </div>
+          </section>
+
+          <!-- SETTINGS VIEW -->
+          <section class="view" id="view-settings">
+            <div class="settings-layout">
+              <header class="page-header">
+                <div class="page-title-group">
+                  <h1 class="page-heading" data-i18n="settings.heading">Cài đặt</h1>
+                  <p class="page-subtitle" data-i18n="settings.subtitle">Tùy chỉnh giao diện, chu kỳ quét và phím tắt thao tác</p>
+                </div>
+              </header>
+
+              <div class="settings-section">
+                <h2 class="settings-section-title" data-i18n="settings.sectionAppearance">Giao diện &amp; Cửa sổ</h2>
+                <div class="settings-list">
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/><path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/><path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.themeTitle">Chủ đề ứng dụng</div>
+                      <div class="settings-row-desc" data-i18n="settings.themeDesc">Tự động theo cài đặt sáng/tối của Windows hoặc chọn cố định.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <div class="fluent-select" id="select-theme" aria-label="Chủ đề ứng dụng"></div>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.languageTitle">Ngôn ngữ / Language</div>
+                      <div class="settings-row-desc" data-i18n="settings.languageDesc">Chọn ngôn ngữ hiển thị cho giao diện và khay hệ thống.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <div class="fluent-select" id="select-language" aria-label="Ngôn ngữ hiển thị"></div>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 17v5"/>
+                        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.alwaysOnTopTitle">Luôn hiển thị trên cùng</div>
+                      <div class="settings-row-desc" data-i18n="settings.alwaysOnTopDesc">Giữ cửa sổ PortDock nổi phía trên các cửa sổ khác.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <label class="fluent-switch">
+                        <input type="checkbox" id="setting-always-on-top" aria-label="Luôn hiển thị trên cùng" data-i18n-aria-label="settings.alwaysOnTopTitle" />
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <path d="M16 9l-3 3m0-3l3 3"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.closeActionTitle">Hành vi khi bấm nút đóng (×)</div>
+                      <div class="settings-row-desc" data-i18n="settings.closeActionDesc">Chọn thu cửa sổ xuống khay hệ thống hoặc dừng server và thoát.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <div class="fluent-select" id="select-close-action" aria-label="Hành vi khi bấm nút đóng"></div>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                        <line x1="12" y1="2" x2="12" y2="12"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.launchAtLoginTitle">Khởi động cùng Windows</div>
+                      <div class="settings-row-desc" data-i18n="settings.launchAtLoginDesc">Tự chạy ngầm PortDock dưới khay hệ thống khi đăng nhập Windows.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <label class="fluent-switch">
+                        <input type="checkbox" id="setting-launch-at-login" aria-label="Khởi động cùng Windows" data-i18n-aria-label="settings.launchAtLoginTitle" />
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.editorTitle">Trình soạn thảo mặc định</div>
+                      <div class="settings-row-desc" data-i18n="settings.editorDesc">Chọn IDE mở khi bấm nút Editor (VS Code, Cursor, Windsurf, Antigravity).</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <div class="fluent-select" id="select-editor" aria-label="Trình soạn thảo mặc định"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h2 class="settings-section-title" data-i18n="settings.sectionRadar">Radar &amp; Quản lý cổng</h2>
+                <div class="settings-list">
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.scanIntervalTitle">Chu kỳ quét Radar</div>
+                      <div class="settings-row-desc" data-i18n="settings.scanIntervalDesc">Tần suất tự động làm mới danh sách cổng đang mở.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <div class="fluent-select" id="select-scan-interval" aria-label="Chu kỳ quét Radar"></div>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.confirmKillTitle">Xác nhận khi tắt tiến trình bên ngoài</div>
+                      <div class="settings-row-desc" data-i18n="settings.confirmKillDesc">Hỏi lại trước khi dừng server không phải do PortDock bật.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <label class="fluent-switch">
+                        <input type="checkbox" id="setting-confirm-kill" aria-label="Xác nhận khi tắt tiến trình bên ngoài" data-i18n-aria-label="settings.confirmKillTitle" />
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.autoOpenTitle">Tự mở trình duyệt khi bấm Bật</div>
+                      <div class="settings-row-desc" data-i18n="settings.autoOpenDesc">Tự mở trình duyệt ngay khi server lắng nghe hoặc in ra URL.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <label class="fluent-switch">
+                        <input type="checkbox" id="setting-auto-open" aria-label="Tự mở trình duyệt khi bấm Bật" data-i18n-aria-label="settings.autoOpenTitle" />
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h2 class="settings-section-title" data-i18n="settings.sectionShortcuts">Phím tắt</h2>
+                <div class="shortcuts-grid">
+                  <div class="shortcut-item">
+                    <span class="shortcut-desc" data-i18n="settings.shortcutTabs">Chuyển nhanh Radar / Dự án / Cài đặt</span>
+                    <kbd class="shortcut-kbd">Ctrl + 1 / 2 / 3</kbd>
+                  </div>
+                  <div class="shortcut-item">
+                    <span class="shortcut-desc" data-i18n="settings.shortcutNew">Thêm dự án mới</span>
+                    <kbd class="shortcut-kbd">Ctrl + N</kbd>
+                  </div>
+                  <div class="shortcut-item">
+                    <span class="shortcut-desc" data-i18n="settings.shortcutSearch">Tìm kiếm / Lọc log</span>
+                    <kbd class="shortcut-kbd">Ctrl + F / K</kbd>
+                  </div>
+                  <div class="shortcut-item">
+                    <span class="shortcut-desc" data-i18n="settings.shortcutRefresh">Quét lại cổng ngay</span>
+                    <kbd class="shortcut-kbd">Ctrl + R / F5</kbd>
+                  </div>
+                  <div class="shortcut-item">
+                    <span class="shortcut-desc" data-i18n="settings.shortcutConsole">Bật / tắt Console Log Drawer</span>
+                    <kbd class="shortcut-kbd">Ctrl + `</kbd>
+                  </div>
+                  <div class="shortcut-item">
+                    <span class="shortcut-desc" data-i18n="settings.shortcutEsc">Đóng menu, modal hoặc Console</span>
+                    <kbd class="shortcut-kbd">Esc</kbd>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-section">
+                <h2 class="settings-section-title" data-i18n="settings.sectionData">Dữ liệu &amp; Ứng dụng</h2>
+                <div class="settings-list">
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.configDirTitle">Thư mục cấu hình</div>
+                      <div class="settings-row-desc settings-path-desc" id="about-config-path" title="%AppData%\com.portdock.app\config.json">%AppData%\com.portdock.app\config.json</div>
+                    </div>
+                    <div class="settings-row-control settings-control-group">
+                      <button class="btn-icon-subtle" id="btn-copy-config-path" type="button" title="Sao chép đường dẫn config.json" data-i18n-title="settings.copyConfigPathAria" aria-label="Sao chép đường dẫn config.json" data-i18n-aria-label="settings.copyConfigPathAria">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                      </button>
+                      <button class="btn btn-secondary" id="btn-open-config-dir" type="button">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        </svg>
+                        <span data-i18n="settings.openConfigDir">Mở thư mục</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <span class="settings-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                        <line x1="12" y1="2" x2="12" y2="12"/>
+                      </svg>
+                    </span>
+                    <div class="settings-row-header">
+                      <div class="settings-row-title" data-i18n="settings.quitAppTitle">Thoát hoàn toàn ứng dụng</div>
+                      <div class="settings-row-desc" data-i18n="settings.quitAppDesc">Dừng toàn bộ web server do PortDock đang bật và đóng phần mềm.</div>
+                    </div>
+                    <div class="settings-row-control">
+                      <button class="btn btn-quiet-danger" id="btn-quit-all-settings" type="button">
+                        <span data-i18n="settings.quitAppBtn">Tắt tất cả &amp; Thoát</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="settings-about-footer">
+                <div class="about-footer-left">
+                  <img class="brand-mark-img" src="app-icon.png" alt="" width="16" height="16" draggable="false" />
+                  <span>PortDock</span>
+                </div>
+                <span class="about-version" id="about-version">v0.2.2</span>
+              </footer>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- CONSOLE LOG DRAWER (2-tier Structured Dark Terminal Surface) -->
+      <section class="log-drawer hidden" id="log-drawer" role="region" aria-label="Console Log" data-i18n-aria-label="logs.regionAria">
+        <div class="log-resize-handle" id="log-resize-handle" title="Kéo để thay đổi chiều cao" data-i18n-title="logs.resizeTitle"></div>
+
+        <div class="log-bar-top">
+          <div class="log-bar-top-left">
+            <div class="log-title-wrap" id="log-title-wrap">
+              <span class="status-dot" id="log-status-bar" aria-hidden="true"></span>
+              <strong class="log-title-text" id="log-title">Console Log</strong>
+              <span class="log-meta-text" id="log-subtitle"></span>
+            </div>
+            <div class="log-tabs hidden" id="log-tabs" role="tablist" aria-label="Chuyển log dự án" data-i18n-aria-label="logs.tabsAria"></div>
+          </div>
+
+          <div class="log-bar-top-right">
+            <button class="log-action-btn hidden" id="btn-log-open-url" type="button" title="Mở trên trình duyệt" data-i18n-title="common.openInBrowser">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+              <span data-i18n="common.open">Mở</span>
+            </button>
+            <button class="log-action-icon hidden" id="btn-log-restart" type="button" title="Khởi động lại" aria-label="Khởi động lại">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+              </svg>
+            </button>
+            <button class="log-action-icon log-danger hidden" id="btn-log-stop" type="button" title="Dừng dự án" data-i18n-title="logs.stopTitle" aria-label="Dừng dự án" data-i18n-aria-label="logs.stopTitle">
+              <svg class="stop-glyph" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none">
+                <rect x="5" y="5" width="14" height="14" rx="2.5"/>
+              </svg>
+            </button>
+            <span class="log-bar-divider" aria-hidden="true"></span>
+            <button class="log-action-icon" id="btn-log-maximize" type="button" title="Mở rộng / Thu nhỏ khung log" data-i18n-title="logs.maxTitle" aria-label="Mở rộng khung log">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+            </button>
+            <button class="log-action-icon" id="btn-close-logs" type="button" title="Đóng log (Esc)" data-i18n-title="logs.closeTitle" aria-label="Đóng" data-i18n-aria-label="common.close">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="log-bar-tools">
+          <div class="log-tools-left">
+            <div class="log-search-wrap">
+              <svg class="log-search-glyph" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input class="log-search-input" id="log-search" type="text" placeholder="Lọc log..." data-i18n-placeholder="logs.searchPlaceholder" aria-label="Lọc nội dung Console Log" data-i18n-aria-label="logs.searchAria" autocomplete="off" spellcheck="false" />
+              <button class="log-search-clear hidden" id="log-search-clear" type="button" aria-label="Xóa lọc log" data-i18n-aria-label="logs.clearFilterAria" title="Xóa lọc" data-i18n-title="logs.clearFilterAria">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+              </button>
+            </div>
+
+            <button class="log-action-btn" id="btn-log-errors" type="button" aria-pressed="false" title="Chỉ hiện dòng lỗi (stderr)" data-i18n-title="logs.errorsOnlyTitle">
+              <span data-i18n="logs.errorsOnlyBtn">Lỗi</span>
+              <span class="log-error-count hidden" id="log-error-count">0</span>
+            </button>
+          </div>
+
+          <div class="log-tools-right">
+            <span class="log-meta-text hidden" id="log-tabs-meta"></span>
+            <button class="log-action-btn" id="btn-copy-logs" type="button" title="Sao chép log đang hiển thị" data-i18n-title="logs.copyTitle" aria-label="Sao chép log" data-i18n-aria-label="logs.copyAria">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span data-i18n="common.copy">Copy</span>
+            </button>
+            <button class="log-action-btn" id="btn-clear-logs" type="button" title="Xóa log hiện tại" data-i18n-title="logs.clearTitle" aria-label="Xóa log hiện tại" data-i18n-aria-label="logs.clearAria">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+              </svg>
+              <span data-i18n="common.clear">Xóa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="log-body-wrap">
+          <div class="log-body" id="log-output"></div>
+          <button class="log-tail-btn hidden" id="btn-log-tail" type="button" data-i18n="logs.tailBtn">↓ Cuộn xuống cuối</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PROJECT CONTENTDIALOG -->
+  <div class="dialog-backdrop hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="content-dialog">
+      <form id="project-form" novalidate>
+        <div class="dialog-body">
+          <div class="dialog-header-row">
+            <h2 class="dialog-title" id="modal-title" data-i18n="modalProject.addTitle">Thêm dự án Web</h2>
+            <button class="btn-icon-subtle" id="btn-close-modal" type="button" aria-label="Đóng" data-i18n-aria-label="common.close">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <input type="hidden" id="proj-id" />
+
+          <div class="field-group">
+            <label class="field-label" for="proj-path" data-i18n="modalProject.pathLabel">Thư mục dự án</label>
+            <div class="input-with-btn">
+              <input class="fluent-textbox" id="proj-path" type="text" required placeholder="C:\Projects\my-web" autocomplete="off" spellcheck="false" />
+              <button class="btn btn-secondary" id="btn-pick-folder" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+                </svg>
+                <span data-i18n="modalProject.pickFolder">Chọn thư mục...</span>
+              </button>
+            </div>
+            <div class="preset-row hidden" id="detected-presets"></div>
+          </div>
+
+          <div class="field-row-name-port">
+            <div class="field-group">
+              <label class="field-label" for="proj-name" data-i18n="modalProject.nameLabel">Tên dự án</label>
+              <input class="fluent-textbox" id="proj-name" type="text" required placeholder="my-web" autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="proj-port" data-i18n="modalProject.portLabel">Port dự kiến</label>
+              <input class="fluent-textbox mono-input" id="proj-port" type="number" min="1" max="65535" placeholder="5173" aria-describedby="proj-port-hint" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="proj-command" data-i18n="modalProject.commandLabel">Lệnh khởi chạy</label>
+            <input class="fluent-textbox mono-input" id="proj-command" type="text" required placeholder="npm run dev" autocomplete="off" spellcheck="false" />
+            <span class="field-hint" id="proj-port-hint" data-i18n="modalProject.commandHint">Port dự kiến chỉ dùng để kiểm tra xung đột cổng, không tự sửa cờ lệnh.</span>
+          </div>
+
+          <details class="form-advanced" id="project-advanced">
+            <summary class="form-advanced-summary">
+              <span class="form-advanced-label">
+                <svg class="form-advanced-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+                <span data-i18n="modalProject.advancedTitle">Tùy chọn nâng cao</span>
+              </span>
+              <span class="advanced-preview" id="project-advanced-preview" data-i18n="modalProject.advancedPreviewDefault">Stack, biến môi trường, ghi chú, tự mở trình duyệt</span>
+            </summary>
+            <div class="form-advanced-body">
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="proj-stack" data-i18n="modalProject.stackLabel">Công nghệ / Stack</label>
+                  <input class="fluent-textbox" id="proj-stack" type="text" placeholder="Node / Vite, FastAPI..." data-i18n-placeholder="modalProject.stackPlaceholder" autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="proj-notes" data-i18n="modalProject.notesLabel">Ghi chú (tùy chọn)</label>
+                  <input class="fluent-textbox" id="proj-notes" type="text" placeholder="Ví dụ: cần bật kèm API :8000" data-i18n-placeholder="modalProject.notesPlaceholder" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="proj-env" data-i18n="modalProject.envLabel">Biến môi trường (KEY=VALUE)</label>
+                <textarea class="fluent-textarea mono-input" id="proj-env" rows="3" placeholder="PORT=4000&#10;NODE_ENV=development" data-i18n-placeholder="modalProject.envPlaceholder" autocomplete="off" spellcheck="false" aria-describedby="proj-env-hint"></textarea>
+                <span class="field-hint" id="proj-env-hint" data-i18n="modalProject.envHint">Mỗi dòng 1 biến, ghi đè khi PortDock khởi chạy. Dòng bắt đầu bằng # là chú thích.</span>
+              </div>
+
+              <label class="fluent-checkbox">
+                <input type="checkbox" id="proj-auto-open" />
+                <span class="checkbox-box" aria-hidden="true">
+                  <svg class="check-glyph" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <span class="checkbox-label" data-i18n="modalProject.autoOpenLabel">Tự mở trình duyệt khi khởi chạy dự án này</span>
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div class="dialog-footer">
+          <button class="btn btn-secondary" id="btn-cancel-modal" type="button" data-i18n="common.cancel">Hủy</button>
+          <button class="btn btn-accent" id="btn-save-project" type="submit" data-i18n="modalProject.saveBtn">Lưu dự án</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BULK WORKSPACE SCANNER CONTENTDIALOG -->
+  <div class="dialog-backdrop hidden" id="workspace-scan-modal" role="dialog" aria-modal="true" aria-labelledby="scan-modal-title">
+    <div class="content-dialog content-dialog-lg">
+      <div class="dialog-body">
+        <div class="dialog-header-row">
+          <div class="dialog-title-stack">
+            <h2 class="dialog-title" id="scan-modal-title" data-i18n="modalScan.title">Quét dự án trong thư mục</h2>
+            <p class="dialog-subtitle" id="scan-root-path"></p>
+          </div>
+          <button class="btn-icon-subtle" id="btn-close-scan-modal" type="button" aria-label="Đóng" data-i18n-aria-label="common.close">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="scan-toolbar">
+          <span class="scan-summary-text" id="scan-summary-text" data-i18n="modalScan.initialSummary">0 dự án tìm thấy</span>
+          <div class="scan-toolbar-actions">
+            <button class="btn btn-ghost btn-row hidden" id="btn-scan-toggle-saved" type="button" data-i18n="modalScan.hideSaved">Ẩn đã lưu</button>
+            <button class="btn btn-secondary btn-row" id="btn-scan-toggle-all" type="button" data-i18n="modalScan.deselectAll">Bỏ chọn tất cả</button>
+          </div>
+        </div>
+
+        <div class="scan-list" id="scan-results-list"></div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" id="btn-cancel-scan" type="button" data-i18n="common.cancel">Hủy</button>
+        <button class="btn btn-accent" id="btn-import-selected" type="button" data-i18n="modalScan.importSelectedDefault">Nhập dự án đã chọn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORT CONFLICT CONTENTDIALOG -->
+  <div class="dialog-backdrop hidden" id="conflict-modal" role="dialog" aria-modal="true" aria-labelledby="conflict-title">
+    <div class="content-dialog content-dialog-sm">
+      <div class="dialog-body">
+        <div class="dialog-header-row">
+          <h2 class="dialog-title" id="conflict-title" data-i18n="modalConflict.title">Cổng đang được sử dụng</h2>
+          <button class="btn-icon-subtle" id="btn-close-conflict-modal" type="button" aria-label="Đóng" data-i18n-aria-label="common.close">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+        <p id="conflict-message" class="confirm-text"></p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" id="btn-conflict-cancel" type="button" data-i18n="common.cancel">Hủy</button>
+        <button class="btn btn-secondary" id="btn-conflict-force-start" type="button" data-i18n="modalConflict.forceStart">Vẫn bật</button>
+        <button class="btn btn-danger" id="btn-conflict-kill-start" type="button" data-i18n="modalConflict.killAndStart">Tắt cổng &amp; Bật</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM CONTENTDIALOG -->
+  <div class="dialog-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="content-dialog content-dialog-sm">
+      <div class="dialog-body">
+        <h2 class="dialog-title" id="confirm-title" data-i18n="common.confirm">Xác nhận</h2>
+        <p id="confirm-message" class="confirm-text"></p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" id="btn-confirm-cancel" type="button" data-i18n="common.cancel">Hủy</button>
+        <button class="btn btn-danger" id="btn-confirm-ok" type="button" data-i18n="common.confirm">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="flyout-portal"></div>
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+/* Settings Layout & Sections */
+.settings-layout {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.settings-section {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 0;
+}
+
+.settings-section-title {
+  margin: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  background: var(--bg-panel-head);
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text-tertiary);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 58px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background 80ms ease;
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+}
+
+.settings-row:hover {
+  background: var(--bg-row-hover);
+}
+
+.settings-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.settings-row-header {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-row-title {
+  font-weight: 600;
+  font-size: var(--text-base);
+  line-height: 20px;
+  color: var(--text);
+}
+
+.settings-row-desc {
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.settings-path-desc {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-row-control {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.settings-control-group {
+  gap: 6px;
+}
+
+/* Keyboard Shortcuts Grid in Settings */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+}
+
+.shortcut-item:nth-child(2n) {
+  border-right: none;
+}
+
+.shortcut-item:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.shortcut-desc {
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.shortcut-kbd {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 16px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-control);
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.settings-about-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-1);
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+}
+
+.about-footer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+
+.about-version {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text-tertiary);
+}
+
+/* Custom Windows ComboBox */
+.fluent-select {
+  position: relative;
+  width: 184px;
+}
+
+.fluent-select-compact {
+  width: 152px;
+}
+
+.fluent-select-compact .fluent-select-trigger {
+  font-size: var(--text-base);
+  padding: 0 var(--space-2) 0 10px;
+}
+
+.fluent-select-trigger {
+  width: 100%;
+  height: var(--control-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  background: var(--bg-control);
+  color: var(--text);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background 90ms ease, border-color 90ms ease;
+}
+
+.fluent-select-trigger:hover {
+  background: var(--bg-control-hover);
+  border-color: var(--border-strong);
+}
+
+.fluent-select-trigger.open {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.fluent-select-trigger .chevron {
+  color: var(--text-muted);
+  transition: transform 120ms ease;
+  display: inline-flex;
+}
+
+.fluent-select-trigger.open .chevron {
+  transform: rotate(180deg);
+}
+
+.fluent-select-menu {
+  position: fixed;
+  z-index: 500;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  background: var(--bg-flyout);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-lg);
+  padding: var(--space-1);
+  box-shadow: var(--shadow-flyout);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: flyoutIn 100ms ease;
+}
+
+@keyframes flyoutIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fluent-select-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fluent-select-option:hover,
+.fluent-select-option.focused {
+  background: var(--bg-subtle-hover);
+}
+
+.fluent-select-option.selected {
+  background: var(--bg-subtle-active);
+  font-weight: 600;
+}
+
+.fluent-select-option.selected::before {
+  content: "";
+  position: absolute;
+  left: var(--space-1);
+  top: var(--space-2);
+  width: 3px;
+  height: 16px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.option-check {
+  color: var(--accent-text);
+  display: inline-flex;
+}
+
+/* Windows ToggleSwitch */
+.fluent-switch {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-h);
+  cursor: pointer;
+}
+
+.fluent-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.fluent-switch input:focus-visible ~ .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch-track {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-subtle);
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.switch-thumb {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--text-muted);
+  transition: transform 130ms cubic-bezier(0.4, 0, 0.2, 1), background 120ms ease;
+}
+
+.fluent-switch input:checked ~ .switch-track {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.fluent-switch input:checked ~ .switch-track .switch-thumb {
+  transform: translateX(18px);
+  background: var(--accent-contrast);
+}
+
+/* Form Controls Inside ContentDialog (Matched 32px Heights) */
+.fluent-textbox {
+  width: 100%;
+  height: var(--control-h);
+  background: var(--bg-panel);
+  color: var(--text);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 20px;
+  outline: none;
+  transition: border-color 90ms ease, box-shadow 90ms ease;
+}
+
+.fluent-textbox:hover {
+  border-color: var(--border-strong);
+}
+
+.fluent-textbox:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.fluent-textbox[type="number"]::-webkit-inner-spin-button,
+.fluent-textbox[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.fluent-textarea {
+  width: 100%;
+  min-height: 76px;
+  max-height: 180px;
+  padding: 7px 10px;
+  line-height: 1.45;
+  resize: vertical;
+  background: var(--bg-panel);
+  color: var(--text);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--text-base);
+  outline: none;
+  transition: border-color 90ms ease, box-shadow 90ms ease;
+}
+
+.fluent-textarea:hover {
+  border-color: var(--border-strong);
+}
+
+.fluent-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.mono-input {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.fluent-checkbox {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.fluent-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.fluent-checkbox input:focus-visible ~ .checkbox-box {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.checkbox-box {
+  width: 17px;
+  height: 17px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-control);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 90ms ease, border-color 90ms ease;
+}
+
+.check-glyph {
+  color: var(--accent-contrast);
+  opacity: 0;
+  transition: opacity 90ms ease;
+}
+
+.fluent-checkbox input:checked ~ .checkbox-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.fluent-checkbox input:checked ~ .checkbox-box .check-glyph {
+  opacity: 1;
+}
+
+.fluent-checkbox input:disabled ~ .checkbox-box {
+  opacity: 0.5;
+}
+
+.checkbox-label {
+  font-size: var(--text-base);
+  line-height: 20px;
+  color: var(--text);
+}

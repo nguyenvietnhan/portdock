@@ -1,0 +1,23 @@
+# Rust & Tauri build outputs
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+
+# Environment, certificates & user runtime config
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+config.json
+config.json.*
